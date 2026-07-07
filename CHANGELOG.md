@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-07
+
+**1.0.0 — General Availability.** First stable release of NQRust-MicroVM. This
+release promotes the complete feature set developed through the `0.5.0-alpha`
+series to stable and marks the platform feature-complete for its current scope:
+active development is paused, and the capabilities shipped here are the supported
+1.0 feature set. There are **no functional changes from `0.5.0-alpha.6`** — this
+is a stabilization and versioning milestone (the alpha suffix is dropped and the
+build is published as a stable, non-prerelease).
+
+### Platform capabilities (stable as of 1.0.0)
+- **Pluggable VMM backend.** Run workloads as Firecracker microVMs or full QEMU
+  "classic" VMs from a single control plane, selectable per VM.
+- **Full classic-VM lifecycle (QEMU).** Create / start / stop / restart / delete,
+  live data-disk hot-add/remove via QMP, snapshot capture & restore, VNC console,
+  install-from-ISO lifecycle with CD eject, correct guest-reboot handling, and
+  multi-NIC networking.
+- **Windows guests.** Windows 11 install with a real **Secure Boot** option
+  (`q35` + `smm=on` + secboot OVMF + pre-enrolled Microsoft-keys NVRAM),
+  cloud-init / answer-file provisioning, and VirtIO support.
+- **Import & migration.** V2V / P2V import (including VMDK), migration targets,
+  and automatic HA rescheduling.
+- **microVM platform.** Firecracker VM management, container-per-VM runtime,
+  serverless functions, image registry, snapshots, templates, networks, and
+  volumes.
+- **Provisioning.** Turnkey QEMU host prerequisites for both online and
+  air-gapped installs, a Rust TUI installer, and a bare-metal ISO installer.
+- **Operations.** Manager / agent / guest-agent architecture with heartbeats, a
+  VM reconciler, real-time metrics, WebSocket shell & metrics streams, and user
+  auth / RBAC.
+
+### Changed
+- Version bumped to `1.0.0` across `manager`, `agent`, `guest-agent`,
+  `installer`, `nexus-vmm`, and the UI. Binaries now report `1.0.0` through
+  `--version` / health endpoints.
+
+### Security
+- Patched two transitive advisories flagged after `0.5.0-alpha.6`:
+  `crossbeam-epoch` → `0.9.20` (RUSTSEC-2026-0204) and `quinn-proto` →
+  `0.11.15` (RUSTSEC-2026-0185). Lockfile-only; no source changes.
+- Documented and deferred the `quick-xml 0.33` DoS advisories
+  (RUSTSEC-2026-0194/0195) in `.cargo/audit.toml`: they come from the pinned
+  `samael` SAML dependency, have no compatible upgrade yet, and are only
+  reachable through opt-in SAML SSO XML parsing.
+
 ## [0.5.0-alpha.6] - 2026-06-20
 
 **Alpha 6** — a bug-fix release for the two issues that remained after alpha.5

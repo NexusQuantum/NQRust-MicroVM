@@ -21,6 +21,16 @@
 # an S3 backup target presenting unusual certificates, which is an opt-in
 # feature, not the primary code path. Will drop these ignores once
 # aws-smithy-http-client ships a version on rustls 0.23 / webpki 0.103.
+#
+# Ignore quick-xml 0.33 DoS advisories (RUSTSEC-2026-0194/0195)
+# These come from samael v0.0.17 (SAML SSO), which pins quick-xml ^0.33;
+# the fix lands in quick-xml 0.41, which no released samael has adopted yet,
+# so there is no compatible upgrade available. Both advisories are
+# denial-of-service (unbounded namespace-declaration allocation; quadratic
+# duplicate-attribute checking) reachable only when SAML SSO is configured
+# and an identity provider / metadata document sends malicious XML — an
+# opt-in feature, not the primary code path. Will drop these ignores once
+# samael ships a release on quick-xml >= 0.41.
 
 [advisories]
 ignore = [
@@ -30,5 +40,7 @@ ignore = [
     "RUSTSEC-2026-0098",
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0104",
+    "RUSTSEC-2026-0194",
+    "RUSTSEC-2026-0195",
 ]
 
